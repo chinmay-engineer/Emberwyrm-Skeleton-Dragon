@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Majestic Skeleton Dragon - Ice Blue Ground Flames | 8K Cinematic</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Cinema', 'Segoe UI', 'Courier New', monospace;
+            background-color: #000000;
+        }
+
+        /* Premium UI Overlay */
+        .title-container {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 100;
+            pointer-events: none;
+            letter-spacing: 4px;
+        }
+
+        .title-main {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff7733, #ffcc55, #ff4411);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 25px rgba(255, 80, 0, 0.7);
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: 8px;
+        }
+
+        .title-sub {
+            font-size: 0.75rem;
+            color: #ffaa66;
+            text-shadow: 0 0 10px #ff4400;
+            opacity: 0.95;
+            margin-top: 6px;
+            word-spacing: 4px;
+        }
+
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: rgba(255, 100, 40, 0.9);
+            font-size: 11px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border-left: 4px solid #ff5500;
+            font-family: monospace;
+            pointer-events: none;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: #88ccff;
+            font-size: 10px;
+            background: rgba(0,0,0,0.6);
+            padding: 5px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            font-family: monospace;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.7; text-shadow: 0 0 5px orange; }
+            100% { opacity: 1; text-shadow: 0 0 20px red; }
+        }
+    </style>
+</head>
+<body>
+    <div class="title-container">
+        <div class="title-main"> EMBERWYRM SKELETON DRAGON </div>
+        
+    </div>
+    <
+    
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+        // --- setup scene with deep volcanic atmosphere ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x02000a);
+        scene.fog = new THREE.FogExp2(0x02000a, 0.005);
+
+        const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 2000);
+        camera.position.set(12, 7, 20);
+        camera.lookAt(0, 2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ReinhardToneMapping;
+        renderer.toneMappingExposure = 1.4;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.body.appendChild(renderer.domElement);
+
+        // --- Post Processing: Intense Bloom for fiery glow ---
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.6, 0.35, 0.92);
+        bloomPass.threshold = 0.05;
+        bloomPass.strength = 1.5;
+        bloomPass.radius = 0.9;
+        const effectComposer = new EffectComposer(renderer);
+        effectComposer.addPass(renderScene);
+        effectComposer.addPass(bloomPass);
+
+        // --- Controls: smooth orbiting ---
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.autoRotate = false;
+        controls.enableZoom = true;
+        controls.zoomSpeed = 1.3;
+        controls.rotateSpeed = 0.9;
+        controls.target.set(0, 2.5, 0);
+
+        // --- Lighting: dramatic and warm ---
+        const ambientLight = new THREE.AmbientLight(0x110a18, 0.55);
+        scene.add(ambientLight);
+        
+        const backLight = new THREE.DirectionalLight(0xff7744, 1.3);
+        backLight.position.set(-4, 6, -7);
+        backLight.castShadow = true;
+        backLight.shadow.mapSize.width = 1024;
+        backLight.shadow.mapSize.height = 1024;
+        scene.add(backLight);
+        
+        const fillLight = new THREE.PointLight(0xff5522, 1.0);
+        fillLight.position.set(0, -1, 3);
+        scene.add(fillLight);
+        
+        const rimLight = new THREE.PointLight(0x44aaff, 0.7);
+        rimLight.position.set(5, 4, -6);
+        scene.add(rimLight);
+        
+        const fireLight = new THREE.PointLight(0xff4400, 1.4);
+        fireLight.position.set(2.5, 1.8, 4);
+        scene.add(fireLight);
+        
+        // Additional flicker light for breath
+        const breathLight = new THREE.PointLight(0xff2200, 0.8);
+        breathLight.position.set(3, 1.5, 5);
+        scene.add(breathLight);
+        
+        // --- NEW: Ice Blue Ground Lights ---
+        const iceGroundLight = new THREE.PointLight(0x2288ff, 1.2);
+        iceGroundLight.position.set(0, -1.5, 0);
+        scene.add(iceGroundLight);
+        
+        const iceGroundLight2 = new THREE.PointLight(0x44aaff, 0.9);
+        iceGroundLight2.position.set(2, -1.8, 2);
+        scene.add(iceGroundLight2);
+        
+        const iceGroundLight3 = new THREE.PointLight(0x3366cc, 0.8);
+        iceGroundLight3.position.set(-2, -1.8, -1);
+        scene.add(iceGroundLight3);
+
+        // --- Atmospheric environment: ember dust and starfield ---
+        const dustCount = 5000;
+        const dustGeo = new THREE.BufferGeometry();
+        const dustPositions = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+            dustPositions[i*3] = (Math.random() - 0.5) * 55;
+            dustPositions[i*3+1] = (Math.random() - 0.5) * 25 + 1;
+            dustPositions[i*3+2] = (Math.random() - 0.5) * 50 - 20;
+        }
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        const dustMat = new THREE.PointsMaterial({ color: 0xff8844, size: 0.05, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending });
+        const atmosphereDust = new THREE.Points(dustGeo, dustMat);
+        scene.add(atmosphereDust);
+        
+        const starCount = 3000;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            starPos[i*3] = (Math.random() - 0.5) * 450;
+            starPos[i*3+1] = (Math.random() - 0.5) * 220;
+            starPos[i*3+2] = (Math.random() - 0.5) * 180 - 90;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0xffaa77, size: 0.1, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending });
+        const starsField = new THREE.Points(starGeo, starMat);
+        scene.add(starsField);
+        
+        // Ground reflection subtle grid
+        const gridHelper = new THREE.GridHelper(40, 32, 0xff5533, 0x441100);
+        gridHelper.position.y = -3.2;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.2;
+        scene.add(gridHelper);
+        
+        // --- NEW: ICE BLUE GROUND FLAME SYSTEM ---
+        // Blue flame particles on ground
+        const blueFlameCount = 4000;
+        const blueFlameGeo = new THREE.BufferGeometry();
+        const blueFlamePositions = new Float32Array(blueFlameCount * 3);
+        for (let i = 0; i < blueFlameCount; i++) {
+            // Spread flames in a radius around the dragon's flight path on ground
+            blueFlamePositions[i*3] = (Math.random() - 0.5) * 28;
+            blueFlamePositions[i*3+1] = -2.5 + Math.random() * 0.8;
+            blueFlamePositions[i*3+2] = (Math.random() - 0.5) * 24;
+        }
+        blueFlameGeo.setAttribute('position', new THREE.BufferAttribute(blueFlamePositions, 3));
+        const blueFlameMat = new THREE.PointsMaterial({ 
+            color: 0x44aaff, 
+            size: 0.09, 
+            transparent: true, 
+            blending: THREE.AdditiveBlending,
+            opacity: 0.85
+        });
+        const blueGroundFlames = new THREE.Points(blueFlameGeo, blueFlameMat);
+        scene.add(blueGroundFlames);
+        
+        // Second layer: brighter core ice flames
+        const iceCoreCount = 2500;
+        const iceCoreGeo = new THREE.BufferGeometry();
+        const iceCorePositions = new Float32Array(iceCoreCount * 3);
+        for (let i = 0; i < iceCoreCount; i++) {
+            iceCorePositions[i*3] = (Math.random() - 0.5) * 26;
+            iceCorePositions[i*3+1] = -2.4 + Math.random() * 0.6;
+            iceCorePositions[i*3+2] = (Math.random() - 0.5) * 22;
+        }
+        iceCoreGeo.setAttribute('position', new THREE.BufferAttribute(iceCorePositions, 3));
+        const iceCoreMat = new THREE.PointsMaterial({ 
+            color: 0x88ddff, 
+            size: 0.06, 
+            transparent: true, 
+            blending: THREE.AdditiveBlending,
+            opacity: 0.95
+        });
+        const iceCoreFlames = new THREE.Points(iceCoreGeo, iceCoreMat);
+        scene.add(iceCoreFlames);
+        
+        // Ice mist / smoke on ground
+        const iceMistCount = 3000;
+        const iceMistGeo = new THREE.BufferGeometry();
+        const iceMistPositions = new Float32Array(iceMistCount * 3);
+        for (let i = 0; i < iceMistCount; i++) {
+            iceMistPositions[i*3] = (Math.random() - 0.5) * 32;
+            iceMistPositions[i*3+1] = -2.8 + Math.random() * 1.2;
+            iceMistPositions[i*3+2] = (Math.random() - 0.5) * 28;
+        }
+        iceMistGeo.setAttribute('position', new THREE.BufferAttribute(iceMistPositions, 3));
+        const iceMistMat = new THREE.PointsMaterial({ 
+            color: 0x66ccff, 
+            size: 0.07, 
+            transparent: true, 
+            blending: THREE.AdditiveBlending,
+            opacity: 0.5
+        });
+        const iceMist = new THREE.Points(iceMistGeo, iceMistMat);
+        scene.add(iceMist);
+        
+        // Blue flame animated particles (flickering upward effect)
+        const flickerCount = 2000;
+        const flickerGeo = new THREE.BufferGeometry();
+        const flickerPositions = new Float32Array(flickerCount * 3);
+        const flickerVelocities = [];
+        for (let i = 0; i < flickerCount; i++) {
+            flickerPositions[i*3] = (Math.random() - 0.5) * 30;
+            flickerPositions[i*3+1] = -2.8 + Math.random() * 0.5;
+            flickerPositions[i*3+2] = (Math.random() - 0.5) * 26;
+            flickerVelocities.push({
+                speed: 0.005 + Math.random() * 0.015,
+                maxHeight: -1.5 + Math.random() * 1.5
+            });
+        }
+        flickerGeo.setAttribute('position', new THREE.BufferAttribute(flickerPositions, 3));
+        const flickerMat = new THREE.PointsMaterial({ 
+            color: 0x33bbff, 
+            size: 0.05, 
+            transparent: true, 
+            blending: THREE.AdditiveBlending,
+            opacity: 0.7
+        });
+        const flickeringFlames = new THREE.Points(flickerGeo, flickerMat);
+        scene.add(flickeringFlames);
+        
+        // Circular ice flame ring effect (decorative)
+        const ringCount = 800;
+        const ringGeo = new THREE.BufferGeometry();
+        const ringPositions = new Float32Array(ringCount * 3);
+        for (let i = 0; i < ringCount; i++) {
+            const angle = (i / ringCount) * Math.PI * 2;
+            const radius = 4 + Math.random() * 3;
+            ringPositions[i*3] = Math.cos(angle) * radius;
+            ringPositions[i*3+1] = -2.5;
+            ringPositions[i*3+2] = Math.sin(angle) * radius;
+        }
+        ringGeo.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+        const ringMat = new THREE.PointsMaterial({ color: 0x44ccff, size: 0.08, blending: THREE.AdditiveBlending });
+        const iceRing = new THREE.Points(ringGeo, ringMat);
+        scene.add(iceRing);
+
+        // --- DRAGON CONSTRUCTION (SAME AS YOUR WORKING CODE) ---
+        const dragonGroup = new THREE.Group();
+        scene.add(dragonGroup);
+        
+        // Premium bone materials
+        const boneMat = new THREE.MeshStandardMaterial({
+            color: 0xdd8844,
+            emissive: 0xaa4422,
+            emissiveIntensity: 0.7,
+            metalness: 0.45,
+            roughness: 0.28
+        });
+        
+        const darkBoneMat = new THREE.MeshStandardMaterial({
+            color: 0xaa5533,
+            emissive: 0x552200,
+            emissiveIntensity: 0.55,
+            metalness: 0.3
+        });
+        
+        const hornMat = new THREE.MeshStandardMaterial({
+            color: 0xffaa66,
+            emissive: 0xff4411,
+            emissiveIntensity: 0.9,
+            metalness: 0.6
+        });
+        
+        const wingMembraneMat = new THREE.MeshStandardMaterial({
+            color: 0xcc6633,
+            emissive: 0x882200,
+            emissiveIntensity: 0.5,
+            transparent: true,
+            opacity: 0.88,
+            side: THREE.DoubleSide
+        });
+        
+        // --- 1. EXTENDED BODY: 130 segments for long serpentine look ---
+        const segmentCount = 130;
+        const vertebraeList = [];
+        const torusGeo = new THREE.TorusGeometry(0.36, 0.1, 24, 42);
+        const ribGeo = new THREE.CylinderGeometry(0.065, 0.065, 1.05, 8);
+        
+        for (let i = 0; i < segmentCount; i++) {
+            const vertebra = new THREE.Mesh(torusGeo, boneMat.clone());
+            vertebra.castShadow = true;
+            
+            const leftRib = new THREE.Mesh(ribGeo, darkBoneMat);
+            const rightRib = new THREE.Mesh(ribGeo, darkBoneMat);
+            leftRib.position.set(-0.82, 0.1, 0);
+            leftRib.rotation.z = 0.55;
+            leftRib.rotation.x = 0.25;
+            rightRib.position.set(0.82, 0.1, 0);
+            rightRib.rotation.z = -0.55;
+            rightRib.rotation.x = 0.25;
+            
+            const spikeGeo = new THREE.ConeGeometry(0.13, 0.42, 7);
+            const spikeMat = new THREE.MeshStandardMaterial({ color: 0xff8844, emissive: 0xff4411, emissiveIntensity: 0.7 });
+            const topSpike = new THREE.Mesh(spikeGeo, spikeMat);
+            topSpike.position.set(0, 0.48, 0);
+            
+            vertebra.add(leftRib);
+            vertebra.add(rightRib);
+            vertebra.add(topSpike);
+            dragonGroup.add(vertebra);
+            vertebraeList.push(vertebra);
+        }
+        
+        // --- 2. DRAGON HEAD: Detailed skull with large horns ---
+        const headGroup = new THREE.Group();
+        const skullBase = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.75, 1.05), boneMat);
+        skullBase.castShadow = true;
+        headGroup.add(skullBase);
+        
+        const snout = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.05, 14), boneMat);
+        snout.position.set(1.05, -0.08, 0);
+        headGroup.add(snout);
+        
+        const hornGeoLong = new THREE.CylinderGeometry(0.16, 0.32, 1.15, 10);
+        const leftHorn = new THREE.Mesh(hornGeoLong, hornMat);
+        leftHorn.position.set(-0.55, 0.72, 0.35);
+        leftHorn.rotation.z = -0.45;
+        leftHorn.rotation.x = -0.25;
+        const rightHorn = new THREE.Mesh(hornGeoLong, hornMat);
+        rightHorn.position.set(-0.55, 0.72, -0.35);
+        rightHorn.rotation.z = -0.45;
+        rightHorn.rotation.x = 0.25;
+        headGroup.add(leftHorn);
+        headGroup.add(rightHorn);
+        
+        const sideHorn = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.65, 6), hornMat);
+        sideHorn.position.set(0.45, 0.55, 0.62);
+        headGroup.add(sideHorn);
+        const sideHorn2 = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.65, 6), hornMat);
+        sideHorn2.position.set(0.45, 0.55, -0.62);
+        headGroup.add(sideHorn2);
+        
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0xff4422, emissive: 0xff2200, emissiveIntensity: 1.6 });
+        const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), eyeMat);
+        leftEye.position.set(0.65, 0.28, 0.58);
+        const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), eyeMat);
+        rightEye.position.set(0.65, 0.28, -0.58);
+        headGroup.add(leftEye);
+        headGroup.add(rightEye);
+        
+        dragonGroup.add(headGroup);
+        
+        // --- 3. MASSIVE WINGS ---
+        const createLargeWing = (side) => {
+            const wingGroup = new THREE.Group();
+            const mainArm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 2.2, 8), boneMat);
+            mainArm.rotation.z = side === 'left' ? 0.85 : -0.85;
+            mainArm.rotation.x = 0.4;
+            wingGroup.add(mainArm);
+            
+            const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 1.8, 7), darkBoneMat);
+            forearm.position.set(side === 'left' ? -1.35 : 1.35, 0.35, 0.2);
+            forearm.rotation.z = side === 'left' ? 0.5 : -0.5;
+            wingGroup.add(forearm);
+            
+            const membraneGeo = new THREE.PlaneGeometry(2.8, 2.5);
+            const membrane = new THREE.Mesh(membraneGeo, wingMembraneMat);
+            membrane.position.set(side === 'left' ? -1.7 : 1.7, 0.1, 0);
+            membrane.rotation.y = side === 'left' ? 0.65 : -0.65;
+            membrane.rotation.z = 0.35;
+            wingGroup.add(membrane);
+            
+            const lowerMembrane = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.6), wingMembraneMat);
+            lowerMembrane.position.set(side === 'left' ? -2.1 : 2.1, -0.45, 0.15);
+            lowerMembrane.rotation.y = side === 'left' ? 0.5 : -0.5;
+            lowerMembrane.rotation.z = 0.2;
+            wingGroup.add(lowerMembrane);
+            
+            for (let i = 0; i < 3; i++) {
+                const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 1.1, 6), darkBoneMat);
+                finger.position.set(side === 'left' ? -1.9 + i*0.55 : 1.9 - i*0.55, -0.15, 0.35);
+                finger.rotation.z = side === 'left' ? 0.25 : -0.25;
+                wingGroup.add(finger);
+            }
+            return wingGroup;
+        };
+        
+        const leftWing = createLargeWing('left');
+        const rightWing = createLargeWing('right');
+        leftWing.position.set(-1.8, 1.4, 0);
+        rightWing.position.set(1.8, 1.4, 0);
+        dragonGroup.add(leftWing);
+        dragonGroup.add(rightWing);
+        
+        // --- 4. ELONGATED TAIL ---
+        const tailSegments = 28;
+        const tailGroup = new THREE.Group();
+        for (let i = 0; i < tailSegments; i++) {
+            const tailBone = new THREE.Mesh(new THREE.SphereGeometry(0.28 - i*0.007, 12, 12), boneMat);
+            tailBone.scale.set(1.3, 0.7, 0.9);
+            tailGroup.add(tailBone);
+        }
+        dragonGroup.add(tailGroup);
+        
+        // --- 5. FIRE BREATH SYSTEM ---
+        const flameCount = 3500;
+        const flameGeo = new THREE.BufferGeometry();
+        const flamePositions = new Float32Array(flameCount * 3);
+        const flameVelocities = [];
+        for (let i = 0; i < flameCount; i++) {
+            flamePositions[i*3] = 0;
+            flamePositions[i*3+1] = 0;
+            flamePositions[i*3+2] = 0;
+            flameVelocities.push({ x: (Math.random() - 0.5)*1.5, y: Math.random()*1.8, z: (Math.random() - 0.5)*1.5 });
+        }
+        flameGeo.setAttribute('position', new THREE.BufferAttribute(flamePositions, 3));
+        const flameMat = new THREE.PointsMaterial({ color: 0xff6600, size: 0.11, transparent: true, blending: THREE.AdditiveBlending });
+        const flameParticles = new THREE.Points(flameGeo, flameMat);
+        dragonGroup.add(flameParticles);
+        
+        const coreFlameCount = 1800;
+        const coreGeo = new THREE.BufferGeometry();
+        const corePos = new Float32Array(coreFlameCount * 3);
+        for (let i = 0; i < coreFlameCount; i++) corePos[i*3] = corePos[i*3+1] = corePos[i*3+2] = 0;
+        coreGeo.setAttribute('position', new THREE.BufferAttribute(corePos, 3));
+        const coreMat = new THREE.PointsMaterial({ color: 0xff3300, size: 0.13, blending: THREE.AdditiveBlending });
+        const coreFlame = new THREE.Points(coreGeo, coreMat);
+        dragonGroup.add(coreFlame);
+        
+        const mistCount = 2200;
+        const mistGeo = new THREE.BufferGeometry();
+        const mistPositions = new Float32Array(mistCount * 3);
+        for (let i = 0; i < mistCount; i++) {
+            mistPositions[i*3] = (Math.random() - 0.5) * 12;
+            mistPositions[i*3+1] = (Math.random() - 0.5) * 6;
+            mistPositions[i*3+2] = (Math.random() - 0.5) * 15 + 3;
+        }
+        mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPositions, 3));
+        const mistMat = new THREE.PointsMaterial({ color: 0xff8844, size: 0.09, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending });
+        const fireMist = new THREE.Points(mistGeo, mistMat);
+        dragonGroup.add(fireMist);
+        
+        const emberCount = 2800;
+        const emberGeo = new THREE.BufferGeometry();
+        const emberPos = new Float32Array(emberCount * 3);
+        for (let i = 0; i < emberCount; i++) {
+            emberPos[i*3] = (Math.random() - 0.5) * 16;
+            emberPos[i*3+1] = (Math.random() - 0.5) * 8 + 1;
+            emberPos[i*3+2] = (Math.random() - 0.5) * 14;
+        }
+        emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+        const emberMat = new THREE.PointsMaterial({ color: 0xff7733, size: 0.06, blending: THREE.AdditiveBlending });
+        const emberSparks = new THREE.Points(emberGeo, emberMat);
+        scene.add(emberSparks);
+        
+        // --- ANIMATION ---
+        let animTime = 0;
+        let wingAngle = 0;
+        
+        function getDragonCurve(t, globalTime) {
+            const x = Math.sin(t * Math.PI * 2.2 + globalTime * 1.1) * 1.1 + (t - 0.5) * 2.2;
+            const y = Math.sin(t * Math.PI * 1.6 + globalTime * 1.4) * 0.65 + Math.cos(globalTime * 0.6) * 0.25 + 0.6;
+            const z = Math.cos(t * Math.PI * 2.0 + globalTime * 0.9) * 1.0 + Math.sin(globalTime * 0.8) * 0.3;
+            return new THREE.Vector3(x, y + 0.4, z);
+        }
+        
+        function updateDragon(delta) {
+            animTime += delta * 0.9;
+            const globalT = animTime;
+            
+            for (let i = 0; i < segmentCount; i++) {
+                const u = i / (segmentCount - 1);
+                const pos = getDragonCurve(u, globalT);
+                vertebraeList[i].position.copy(pos);
+                
+                if (i < segmentCount - 1) {
+                    const nextPos = getDragonCurve((i+1)/(segmentCount-1), globalT);
+                    const dir = new THREE.Vector3().subVectors(nextPos, pos).normalize();
+                    const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1,0,0), dir);
+                    vertebraeList[i].quaternion.copy(quat);
+                }
+            }
+            
+            const headPos = getDragonCurve(0.98, globalT);
+            headGroup.position.copy(headPos);
+            const nextDir = getDragonCurve(1.0, globalT).sub(headPos).normalize();
+            const headQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1,0,0), nextDir);
+            headGroup.quaternion.copy(headQuat);
+            
+            tailGroup.children.forEach((bone, idx) => {
+                const sway = Math.sin(globalT * 3.8 + idx * 0.4) * 0.22;
+                bone.position.set(-1.5 - idx*0.22, sway * 0.7, sway * 0.9);
+                bone.scale.set(1.0, 0.7 + Math.sin(globalT*6)*0.08, 0.9);
+            });
+            
+            wingAngle = Math.sin(globalT * 1.9) * 1.1;
+            leftWing.rotation.z = wingAngle * 0.8;
+            rightWing.rotation.z = -wingAngle * 0.8;
+            leftWing.rotation.x = 0.35 + Math.sin(globalT * 2.2) * 0.25;
+            rightWing.rotation.x = 0.35 + Math.sin(globalT * 2.2) * 0.25;
+            
+            const fireOrigin = headPos.clone().add(nextDir.clone().multiplyScalar(1.6));
+            
+            const flameAttr = flameGeo.attributes.position.array;
+            for (let i = 0; i < flameCount; i++) {
+                if (Math.random() < 0.2) {
+                    flameAttr[i*3] = fireOrigin.x + (Math.random() - 0.5) * 1.2;
+                    flameAttr[i*3+1] = fireOrigin.y + Math.random() * 1.0 - 0.3;
+                    flameAttr[i*3+2] = fireOrigin.z + (Math.random() - 0.5) * 1.2;
+                } else {
+                    flameAttr[i*3] += nextDir.x * 0.28 + (Math.random() - 0.5)*0.12;
+                    flameAttr[i*3+1] += nextDir.y * 0.22 + (Math.random() - 0.5)*0.1 + 0.04;
+                    flameAttr[i*3+2] += nextDir.z * 0.28 + (Math.random() - 0.5)*0.12;
+                    if (Math.abs(flameAttr[i*3] - fireOrigin.x) > 9 || flameAttr[i*3+1] > 5.5) {
+                        flameAttr[i*3] = fireOrigin.x + (Math.random() - 0.5)*1.0;
+                        flameAttr[i*3+1] = fireOrigin.y + Math.random()*0.7;
+                        flameAttr[i*3+2] = fireOrigin.z + (Math.random() - 0.5)*1.0;
+                    }
+                }
+            }
+            flameGeo.attributes.position.needsUpdate = true;
+            
+            const coreAttr = coreGeo.attributes.position.array;
+            for (let i = 0; i < coreFlameCount; i++) {
+                if (Math.random() < 0.25) {
+                    coreAttr[i*3] = fireOrigin.x + (Math.random() - 0.5)*0.7;
+                    coreAttr[i*3+1] = fireOrigin.y + Math.random()*0.6;
+                    coreAttr[i*3+2] = fireOrigin.z + (Math.random() - 0.5)*0.7;
+                } else {
+                    coreAttr[i*3] += nextDir.x * 0.35 + (Math.random() - 0.5)*0.08;
+                    coreAttr[i*3+1] += nextDir.y * 0.28 + 0.05;
+                    coreAttr[i*3+2] += nextDir.z * 0.35 + (Math.random() - 0.5)*0.08;
+                    if (Math.abs(coreAttr[i*3] - fireOrigin.x) > 6) {
+                        coreAttr[i*3] = fireOrigin.x + (Math.random() - 0.5)*0.8;
+                        coreAttr[i*3+1] = fireOrigin.y + Math.random()*0.5;
+                        coreAttr[i*3+2] = fireOrigin.z + (Math.random() - 0.5)*0.8;
+                    }
+                }
+            }
+            coreGeo.attributes.position.needsUpdate = true;
+            
+            const mistAttr = mistGeo.attributes.position.array;
+            for (let i = 0; i < mistCount; i++) {
+                mistAttr[i*3] += (Math.random() - 0.5) * 0.07;
+                mistAttr[i*3+1] += Math.random() * 0.05;
+                mistAttr[i*3+2] += (Math.random() - 0.5) * 0.07;
+                if (Math.abs(mistAttr[i*3]) > 14 || mistAttr[i*3+2] > 18) {
+                    mistAttr[i*3] = (Math.random() - 0.5) * 12;
+                    mistAttr[i*3+1] = (Math.random() - 0.5) * 5;
+                    mistAttr[i*3+2] = (Math.random() - 0.5) * 14 + 3;
+                }
+            }
+            mistGeo.attributes.position.needsUpdate = true;
+            
+            // --- ICE BLUE GROUND FLAME ANIMATION ---
+            // Animate blue ground flames (pulsing intensity)
+            const pulseIntensity = 0.7 + Math.sin(animTime * 3) * 0.3;
+            iceGroundLight.intensity = pulseIntensity * 1.3;
+            iceGroundLight2.intensity = 0.6 + Math.sin(animTime * 2.5) * 0.3;
+            iceGroundLight3.intensity = 0.5 + Math.sin(animTime * 3.2) * 0.25;
+            
+            // Animate flickering ground flames
+            const flickerAttr = flickerGeo.attributes.position.array;
+            for (let i = 0; i < flickerCount; i++) {
+                flickerAttr[i*3+1] += flickerVelocities[i].speed;
+                if (flickerAttr[i*3+1] > flickerVelocities[i].maxHeight) {
+                    flickerAttr[i*3+1] = -2.8;
+                    flickerAttr[i*3] = (Math.random() - 0.5) * 30;
+                    flickerAttr[i*3+2] = (Math.random() - 0.5) * 26;
+                }
+            }
+            flickerGeo.attributes.position.needsUpdate = true;
+            
+            // Rotate ice ring slowly
+            iceRing.rotation.y += 0.008;
+            
+            // Pulsing blue flame particle sizes
+            const pulseScale = 0.8 + Math.sin(animTime * 5) * 0.2;
+            blueFlameMat.size = 0.09 * (0.8 + Math.sin(animTime * 4) * 0.2);
+            iceCoreMat.size = 0.06 * (0.7 + Math.sin(animTime * 6) * 0.3);
+            
+            const flickerIntensity = 0.9 + Math.sin(animTime * 18) * 0.5;
+            fireLight.intensity = flickerIntensity * 1.3;
+            breathLight.intensity = 0.7 + Math.sin(animTime * 22) * 0.6;
+            fillLight.intensity = 0.7 + Math.sin(animTime * 12) * 0.3;
+            
+            atmosphereDust.rotation.y += 0.0015;
+            starsField.rotation.x += 0.0004;
+            emberSparks.rotation.y += 0.008;
+        }
+        
+        let lastTime = performance.now();
+        
+        function animate() {
+            const now = performance.now();
+            let delta = Math.min(0.033, (now - lastTime) / 1000);
+            lastTime = now;
+            
+            updateDragon(delta);
+            controls.update();
+            effectComposer.render();
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            effectComposer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        console.log('🐉 MAJESTIC SKELETON DRAGON | ICE BLUE GROUND FLAMES ACTIVATED');
+    </script>
+</body>
+</html>
